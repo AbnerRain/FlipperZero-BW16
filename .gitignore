@@ -1,0 +1,7 @@
+.DS_Store
+*.swp
+build/
+.venv-tools/
+__pycache__/
+flipper/*/dist/
+flipper/*/.vscode/

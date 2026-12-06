@@ -1,0 +1,29 @@
+本项目的无线帧注入实现与功能设计来源于：
+
+  BW16-Tools  https://github.com/FlyingIceyyds/BW16-Tools
+  Copyright (c) FlyingIceyyds
+  License: GPL-3.0
+  使用的文件：src/BW16-Tools/wifi_cust_tx.h / wifi_cust_tx.cpp
+  （本项目重命名为 firmware/bw16_flipper/inject_tx.{h,cpp}，逻辑未改写）
+
+产品形态与接线参考：
+
+  flipper-zero-bw16-r4tkn  https://github.com/rusyln/flipper-zero-bw16-r4tkn
+  （参考接线、横向图标导航、方括号列表及目标操作布局，未复制其源代码）
+
+当前 UI 小海豚形象参考来源：
+
+  Flipper Devices 官方 flipperzero-firmware
+  https://github.com/flipperdevices/flipperzero-firmware
+  提交：be4fb60ebd1a37e6c7217093f7038694196e1723
+  License: GPL-3.0
+  参考目录：assets/icons/Dolphin
+  当前功能动作由内置图像工具参考官方形象定制生成，并非官方原始素材。
+  动作原稿：docs/design/小海豚功能动作-v5.png；导出时保持比例并转为单色位图。
+  详细文件来源见 docs/design/官方小海豚/素材来源.json。
+  本项目并非 Flipper Devices 官方产品。
+
+底层依赖：
+
+  Realtek AmebaD Arduino core 3.1.7  https://github.com/ambiot/ambd_arduino
+  Flipper Zero firmware SDK / ufbt    https://github.com/flipperdevices/flipperzero-firmware
