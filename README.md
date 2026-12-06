@@ -1,6 +1,6 @@
 # Flipper Zero BW16
 
-BW16 固件与 Flipper 应用发布仓库，不发布固件或 Flipper 应用源码。
+BW16 固件与 Flipper 应用发布仓库。
 
 [在线烧录](https://abnerrain.github.io/FlipperZero-BW16/) · [下载固件](https://github.com/AbnerRain/FlipperZero-BW16/releases/tag/v2026.12.06-binary)
 
