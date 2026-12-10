@@ -30,7 +30,9 @@ export class AmebaFlasher {
         finally { this.error ||= new Error('串口已断开'); }
     }
     async closeTransport() {
-        await this.reader.cancel();
+        // USB 拔出会使取消读取失败，仍须释放锁并尝试关闭端口。
+        try { await this.reader.cancel(); }
+        catch (error) { this.log(`停止读取：${error.message}`); }
         await this.pump;
         this.reader.releaseLock();
         this.writer.releaseLock();

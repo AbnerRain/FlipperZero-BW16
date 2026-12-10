@@ -1,25 +1,40 @@
 import {loadRelease} from './manifest.js?v=85543ecd5a3a';
-import {AmebaFlasher} from './flasher.js?v=70779b6aa668';
+import {AmebaFlasher} from './flasher.js?v=d09514fdeefc';
 const $ = id => document.getElementById(id);
 let release, busy = false;
 const supported = window.isSecureContext && 'serial' in navigator;
 function log(message) { $('log').value += `[${new Date().toLocaleTimeString('zh-CN')}] ${message}\n`; }
-log('网页版本：2026-12-06.7');
+log('网页版本：2026-12-10.1');
 const flasher = new AmebaFlasher(log);
 function refresh() {
-    $('connect').disabled = !supported || !release || busy;
+    $('connect').disabled = !supported || busy;
     $('connect').textContent = flasher.port ? '断开串口' : '连接串口';
     $('flash').disabled = !flasher.port || !release || busy || !$('confirm').checked;
 }
 $('confirm').addEventListener('change', refresh);
 if (!supported) $('support').textContent = '当前环境不支持串口。请在桌面 Chrome / Edge 中通过 HTTPS 或 localhost 打开。';
-try {
-    release = await loadRelease();
+// 固件下载不应阻塞串口选择，烧录按钮仍须等待全部校验通过。
+loadRelease().then(value => {
+    release = value;
     $('release').textContent = `${release.name} / ${release.version} · 全部镜像校验通过`;
     $('images').textContent = release.parts.map(p => `${p.role} / 0x${p.address.toString(16)} / ${p.size} 字节\n${p.sha256}`).join('\n\n');
-    $('state').textContent = '准备就绪，尚未访问串口';
-} catch(e) { $('release').textContent = e.message; $('state').textContent = '资源校验失败，禁止烧录'; log(e.message); }
+    if (!busy && !flasher.port) $('state').textContent = '准备就绪，尚未访问串口';
+}).catch(e => {
+    $('release').textContent = e.message;
+    $('state').textContent = '资源校验失败，禁止烧录；可连接串口检查设备';
+    log(e.message);
+}).finally(refresh);
 refresh();
+if (supported) navigator.serial.addEventListener('disconnect', async event => {
+    if (event.target !== flasher.port) return;
+    log('设备已拔出');
+    // 烧录中的断开由现有错误处理收尾，避免同时关闭同一个串口。
+    if (busy) return;
+    busy = true; refresh();
+    try { await flasher.disconnect(); }
+    catch(e) { log(`清理已拔出串口：${e.message}`); }
+    finally { busy = false; $('state').textContent = '设备已拔出，可连接另一块板'; refresh(); }
+});
 $('connect').addEventListener('click', async () => {
     busy = true; refresh();
     try {
